@@ -58,3 +58,34 @@ blockquote { margin: 1rem 0; border-inline-start: 3px solid var(--accent); paddi
   .masthead { flex-direction: column; }
   nav { column-gap: 1rem; }
 }
+
+.welcome-roll {
+  --greeting-height: 1.35em;
+  block-size: var(--greeting-height);
+  overflow: hidden;
+  color: #14284b;
+  font-size: clamp(2rem, 7vw, 5.4rem);
+}
+
+.welcome-strip {
+  display: flex;
+  flex-direction: column;
+  animation: welcome-scroll 16s linear infinite;
+}
+
+.welcome-strip > bdi {
+  flex: none;
+  block-size: var(--greeting-height);
+  line-height: var(--greeting-height);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.welcome-roll[data-paused] .welcome-strip {
+  animation-play-state: paused;
+}
+
+@keyframes welcome-scroll {
+  from { transform: translateY(calc(-8 * var(--greeting-height))); }
+  to { transform: translateY(0); }
+}

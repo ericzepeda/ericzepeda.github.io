@@ -1,5 +1,5 @@
 title: Field Notes
-description: A digital garden for essays, small tools, and open questions.
+description: Observations, work, and musings
 permalink: /writing/:title/
 exclude: [README.md]
 defaults:

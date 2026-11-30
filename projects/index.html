@@ -1,0 +1,20 @@
+---
+layout: default
+title: Projects
+---
+<header class="pagehead">
+  <h1>Projects</h1>
+  <p class="lede">Small tools built to be used.</p>
+</header>
+<section class="prose demo" id="reading-measure">
+  <p class="eyebrow">Sample project</p>
+  <h2>The reading measure</h2>
+  <p>Change the width of the same passage and see where your eye returns at the end of each line. The preview is capped by the space available on your screen.</p>
+  <div id="measure-controls" hidden>
+    <label for="measure">Target width</label>
+    <output id="measure-value" for="measure">54 ch</output>
+    <input type="range" id="measure" min="24" max="80" value="54" aria-valuetext="54 character units">
+  </div>
+  <blockquote id="measure-preview">At the end of each line, the eye has to find the beginning of the next. Try reading this passage at the narrowest setting, then at the widest. Notice whether one setting makes it easier to keep your place.</blockquote>
+</section>
+<script src="{{ '/assets/measure.js' | relative_url }}" defer></script>

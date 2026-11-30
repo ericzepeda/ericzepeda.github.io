@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/garden.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead frame">
+    <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav aria-label="Main navigation">
+      {% assign sections = 'About,Writing,Projects,Experiments' | split: ',' %}
+      {% for section in sections %}
+        {% assign path = section | downcase | prepend: '/' | append: '/' %}
+        {% assign prefix = page.url | slice: 0, path.size %}
+        <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% elsif prefix == path %} aria-current="location"{% endif %}>{{ section }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main id="content" class="frame">{{ content }}</main>
+  <footer class="frame footer"><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><span>A digital garden</span></footer>
+</body>
+</html>

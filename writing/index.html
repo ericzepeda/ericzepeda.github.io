@@ -1,0 +1,19 @@
+---
+layout: default
+title: Writing
+---
+<header class="pagehead">
+  <h1>Writing</h1>
+  <p class="lede">Essays and working notes.</p>
+</header>
+<div class="archive">
+{% for post in site.posts %}
+  <article>
+    <p class="eyebrow">{{ post.stage | escape }} / <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time></p>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    <p>{{ post.description | escape }}</p>
+  </article>
+{% else %}
+  <p>There are no entries yet.</p>
+{% endfor %}
+</div>

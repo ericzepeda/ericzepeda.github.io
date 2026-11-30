@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="eyebrow">A digital garden</p>
+  <h1>Notes in <em>progress.</em></h1>
+  <p class="lede">A place for ideas worth revisiting, small things worth making, and questions still taking shape.</p>
+</section>
+<div class="directory">
+  <section>
+    <h2><a href="{{ '/writing/' | relative_url }}">Writing</a></h2>
+    <p>Essays and working notes.</p>
+    <ul class="entry-list">
+      {% for post in site.posts limit:3 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.stage | escape }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2><a href="{{ '/projects/' | relative_url }}">Projects</a></h2>
+    <p>Small tools you can try in the browser.</p>
+    <ul class="entry-list"><li><a href="{{ '/projects/#reading-measure' | relative_url }}">The reading measure</a></li></ul>
+  </section>
+  <section>
+    <h2><a href="{{ '/experiments/' | relative_url }}">Experiments</a></h2>
+    <p>Prototypes built around an open question.</p>
+    <ul class="entry-list"><li><a href="{{ '/experiments/#line-breaks' | relative_url }}">Where should a line break?</a></li></ul>
+  </section>
+</div>

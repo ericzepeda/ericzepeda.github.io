@@ -1,0 +1,10 @@
+title: Field Notes
+description: A digital garden for essays, small tools, and open questions.
+permalink: /writing/:title/
+exclude: [README.md]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: essay

@@ -61,31 +61,50 @@ blockquote { margin: 1rem 0; border-inline-start: 3px solid var(--accent); paddi
 
 .welcome-roll {
   --greeting-height: 1.35em;
+  --greeting-radius: .92em;
+  position: relative;
   block-size: var(--greeting-height);
-  overflow: hidden;
   color: #14284b;
   font-size: clamp(2rem, 7vw, 5.4rem);
-}
-
-.welcome-strip {
-  display: flex;
-  flex-direction: column;
-  animation: welcome-scroll 16s linear infinite;
+  perspective: 5em;
+  perspective-origin: left center;
 }
 
 .welcome-strip > bdi {
-  flex: none;
-  block-size: var(--greeting-height);
+  position: absolute;
+  inset: 0;
   line-height: var(--greeting-height);
   text-align: left;
   white-space: nowrap;
+  opacity: 0;
+  backface-visibility: hidden;
+  animation: welcome-turn 16s linear infinite;
 }
 
-.welcome-roll[data-paused] .welcome-strip {
+/* The earlier roll used a second English row to wrap its scrolling track. */
+.welcome-strip > :first-child { display: none; }
+.welcome-strip > :nth-child(2) { animation-delay: -2s; }
+.welcome-strip > :nth-child(3) { animation-delay: -4s; }
+.welcome-strip > :nth-child(4) { animation-delay: -6s; }
+.welcome-strip > :nth-child(5) { animation-delay: -8s; }
+.welcome-strip > :nth-child(6) { animation-delay: -10s; }
+.welcome-strip > :nth-child(7) { animation-delay: -12s; }
+.welcome-strip > :nth-child(8) { animation-delay: -14s; }
+.welcome-strip > :last-child { opacity: 1; }
+
+.welcome-roll[data-paused] .welcome-strip > bdi {
   animation-play-state: paused;
 }
 
-@keyframes welcome-scroll {
-  from { transform: translateY(calc(-8 * var(--greeting-height))); }
-  to { transform: translateY(0); }
+@keyframes welcome-turn {
+  /* Every face follows the same circle, with the front face at the text baseline. */
+  from {
+    transform: translateZ(calc(-1 * var(--greeting-radius))) rotateX(0turn) translateZ(var(--greeting-radius));
+    opacity: 1;
+  }
+  10%, 90% { opacity: 0; }
+  to {
+    transform: translateZ(calc(-1 * var(--greeting-radius))) rotateX(-1turn) translateZ(var(--greeting-radius));
+    opacity: 1;
+  }
 }

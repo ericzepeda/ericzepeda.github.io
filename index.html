@@ -3,7 +3,19 @@ layout: default
 ---
 <section class="hero">
   <p class="eyebrow">A digital garden</p>
-  <h1><bdi id="welcome-greeting" lang="en" dir="ltr">Welcome!</bdi></h1>
+  <h1 class="welcome-roll" aria-label="Welcome!" data-paused>
+    <span class="welcome-strip" aria-hidden="true">
+      <bdi lang="en" dir="ltr">Welcome!</bdi>
+      <bdi lang="hi" dir="ltr">स्वागत है!</bdi>
+      <bdi lang="pt" dir="ltr">Boas-vindas!</bdi>
+      <bdi lang="ur" dir="rtl">خوش آمدید!</bdi>
+      <bdi lang="zh-Hans" dir="ltr">欢迎！</bdi>
+      <bdi lang="fr" dir="ltr">Bienvenue !</bdi>
+      <bdi lang="ar" dir="rtl">أهلًا وسهلًا!</bdi>
+      <bdi lang="es" dir="ltr">¡Bienvenidos!</bdi>
+      <bdi lang="en" dir="ltr">Welcome!</bdi>
+    </span>
+  </h1>
   <p class="lede">Observations, work, and musings</p>
   <button type="button" id="welcome-toggle" hidden>Pause greetings</button>
 </section>
@@ -30,40 +42,16 @@ layout: default
 </div>
 <script>
   (() => {
-    const greetings = [
-      { text: 'Welcome!', lang: 'en', dir: 'ltr' },
-      { text: '¡Bienvenidos!', lang: 'es', dir: 'ltr' },
-      { text: 'أهلًا وسهلًا!', lang: 'ar', dir: 'rtl' },
-      { text: 'Bienvenue !', lang: 'fr', dir: 'ltr' },
-      { text: '欢迎！', lang: 'zh-Hans', dir: 'ltr' },
-      { text: 'خوش آمدید!', lang: 'ur', dir: 'rtl' },
-      { text: 'Boas-vindas!', lang: 'pt', dir: 'ltr' },
-      { text: 'स्वागत है!', lang: 'hi', dir: 'ltr' }
-    ];
-
-    const heading = document.querySelector('#welcome-greeting');
+    const roll = document.querySelector('.welcome-roll');
     const toggle = document.querySelector('#welcome-toggle');
-    let current = 0;
 
-    function showNextGreeting() {
-      current = (current + 1) % greetings.length;
-      const { text, lang, dir } = greetings[current];
-      heading.lang = lang;
-      heading.dir = dir;
-      heading.textContent = text;
+    function setPaused(paused) {
+      roll.toggleAttribute('data-paused', paused);
+      toggle.textContent = paused ? 'Resume greetings' : 'Pause greetings';
     }
 
-    let timer = setInterval(showNextGreeting, 2000);
-    toggle.addEventListener('click', () => {
-      if (timer === null) {
-        timer = setInterval(showNextGreeting, 2000);
-        toggle.textContent = 'Pause greetings';
-      } else {
-        clearInterval(timer);
-        timer = null;
-        toggle.textContent = 'Resume greetings';
-      }
-    });
+    setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    toggle.addEventListener('click', () => setPaused(!roll.hasAttribute('data-paused')));
     toggle.hidden = false;
   })();
 </script>
